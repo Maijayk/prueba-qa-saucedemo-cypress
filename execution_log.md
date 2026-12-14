@@ -18,7 +18,7 @@
 
 | Paso | Acción Ejecutada | Datos / Selector Utilizado | Validación / Aserción Esperada | Estado |
 | :--- | :--- | :--- | :--- | :--- |
-| **1** | Configuración previa (`beforeEach`) | `cy.visit('https://www.saucedemo.com/')` | Carga correcta de la página de login. | PASS |
+| **1** | Configuración previa (`beforeEach`) | `cy.intercept('GET', BASE_URL).as('loginPage')` + `cy.visit(BASE_URL)` + `cy.wait('@loginPage')` | La petición de la página de login responde con código 200 (o 304). | PASS |
 | **2** | Ingreso de credenciales y autenticación | Usuario: `standard_user` / Contraseña: `********` | Redirección exitosa a la URL `/inventory.html`. | PASS |
 | **3** | Búsqueda y validación del producto | Producto: `Test.allTheThings() T-Shirt (Red)` | Producto visible en el inventario con precio exacto de `$15.99`. | PASS |
 | **4** | Adición del producto al carrito | Botón `Add to cart` dentro de `.inventory_item` | El ícono del carrito actualiza su contador a `1`. | PASS |
@@ -29,6 +29,11 @@
 | **9** | Generación de evidencia visual | `cy.screenshot('CompraExitosa')` | Captura generada tras validar el mensaje de compra exitosa. | PASS |
 
 ---
+
+## Manejo de esperas
+* No se usan `cy.wait()` con tiempo fijo.
+* Cypress reintenta cada aserción (`should`) automáticamente hasta que se cumple o vence el timeout.
+* La única espera explícita es `cy.wait('@loginPage')`, sobre una petición de red con alias, que garantiza que el sitio está disponible antes de iniciar el flujo.
 
 ## Evidencia Generada
 * **Captura de pantalla (entregable):** [`evidencias/CompraExitosa.png`](evidencias/CompraExitosa.png)
