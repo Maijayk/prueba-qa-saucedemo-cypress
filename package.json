@@ -1,0 +1,17 @@
+{
+  "name": "prueba_qa_saucedemo",
+  "version": "1.0.0",
+  "description": "Prueba técnica QA: flujo de compra en SauceDemo con Cypress",
+  "main": "index.js",
+    "scripts": {
+    "test": "cypress run --browser chrome",
+    "cypress:open": "cypress open"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "^16.5.1"
+  }
+}
